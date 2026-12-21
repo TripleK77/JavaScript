@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<heetyuad>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="header" class="head">This is heading</h1>
+
+    <button id="hideBtn">Hide</button>
+    <button id="showBtn">Show</button>
+
+    <h2>This is Teating Message</h2>
+    <input type="text" id="userName">
+    <button id="btnCreate">Create</button>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js" integrity="sha512-8LENNbXmzI/Gbj+OwXmqR6V4QaUAw0/porPzy1+dQoJqC0JPHedWoe0DDOTL2uHA5XXJyIsPtiMHH86pVlay6A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    $(document).ready(function(){
+
+        $("#hideBtn").click(function(){
+
+            $("h2").hide(2000)
+        })
+
+        $("#showBtn").click(function(){
+
+            $("h2").show(2000)
+        })
+
+        $("#btnCreate").click(function(){
+            $("#userName").val("code lab")
+            // $("h2").html($("#userName").val())
+        })
+
+        let head = document.getElementById("header")
+
+        // head.addEventListener('click',function(){
+        //     head.innerHTML = "Code Lab"
+        // })
+
+        $('#header').click(function(){
+            $("#header").html("<h1>Code Lab</h1>")
+        })
+
+        try{
+            $.ajax({
+            url: 'https://fakestoreapi.com/products' ,
+            method : 'get',
+            success : function (response){
+                console.log(response);
+            }
+        })
+        }catch(e){
+            console.log("error =>",e)
+        }
+
+        // $.ajax({
+        //     url: 'https://fakestoreapi.com/products' ,
+        //     method : 'get',
+        //     success : function (response){
+        //         console.log(response);
+        //     }
+        // })
+
+
+
+    })
+</script>
+</html>

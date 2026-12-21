@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My To-Do List</h1>
+
+        <div class="input-box">
+            <input type="text" id="taskInput"
+                   placeholder="Enter your task">
+
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+    
+</body>
+
+<script>
+        // Step 1. Get HTML elements using JavaScript
+
+        const taskInput = document.getElementById('taskInput');
+        const addBtn = document.getElementById('addBtn');
+        const taskList = document.getElementById('taskList');
+
+        // Step 2. Load saved tasks
+
+        const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+        // Step 3. Save tasks to the browser
+
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // Step 4. Display all tasks
+
+        function showTasks() {
+
+            // 4.1 Clear the existing list
+
+            taskList.innerHTML = ""; 
+
+            // 4.2 Loop through the tasks
+
+            tasks.forEach((task, index) => {
+
+                // Step 5. Create a new HTML list item
+
+                let li = document.createElement('li');
+
+                // Step 6. Create text for the task 
+
+                let span = document.createElement('span');
+                span.innerText = task.text;
+
+                // Step 7. Check whether the task is completed
+
+                if (task.completed) {
+                    span.classList.add('completed');
+                }
+
+                // Step 8. Mark a task as completed when clicked 
+
+                // 8.1 Detect the click
+
+                span.addEventListener('click', function() { 
+
+                    // 8.2 Change completion status
+
+                    tasks[index].completed = !tasks[index].completed;
+                    // 8.3 Save and refresh
+                    saveTasks();
+                    showTasks();
+                });
+
+                // Step 9. Create the Delete button
+
+                let deleteBtn = document.createElement('button');
+                deleteBtn.innerText = "Delete";
+                deleteBtn.className = "delete-btn";
+
+                // Step 10. Delete a task when clicked
+
+                deleteBtn.addEventListener('click', function() {
+                    tasks.splice(index, 1);
+                    saveTasks();
+                    showTasks();
+                });
+
+                // Step 11. Add the elements to the webpage
+
+                li.appendChild(span);
+                li.appendChild(deleteBtn);
+
+                taskList.appendChild(li);
+            });
+        }
+
+        // Step 12. Create the addTask() function
+
+        function addTask() {
+
+            // 12.1 Get the input value
+
+            let task = taskInput.value.trim();
+
+            console.log(taskInput);
+
+            // 12.2 Prevent empty tasks
+
+            if (task === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            // 12.3 Add the new task to the array
+
+            tasks.push({
+                text: task,
+                completed: false
+            });
+
+            // 12.4 Save and display the task
+
+            saveTasks();
+            showTasks();
+
+            // 12.5 Clear the input
+
+            taskInput.value = "";
+            taskInput.focus();
+        }
+
+        // Step 13. Make the Add button work
+
+        addBtn.addEventListener('click', addTask);
+
+        // Step 14. Add a task using the Enter key
+
+        taskInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                addTask();   
+            }
+        });
+
+        // Step 15. Display saved tasks when the page loads
+
+        showTasks();
+</script>
+</html>

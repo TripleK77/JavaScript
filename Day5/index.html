@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Day 5
+</body>
+<script>
+    var user_name = ['aung aung', 'tun tun', 'mg mg'];
+    // foreach loop
+    // user_name.forEach((item,index,ary)=>{
+    //     console.log(item , index , ary);
+    // })
+
+    let user_number = [1,2,3,4,5,6,7,8,9];
+
+    // map => return true : false
+    // filter => return true item
+    // find => return true item (once)
+    // some => return true when condition true
+    // every => return true when all condition true
+
+
+    // let result = user_number.every((item) =>{
+    //     return item < 20;
+    // });
+
+    // let result = user_number.includes(10);
+    // console.log(result);
+
+    let aryOne = [1,2,3];
+    let aryTwo = [4,5,6];
+
+    result = aryOne.concat(aryTwo);
+    // console.log(result);
+
+    let name = '     kaung       ';
+    // console.log(name.trim());
+
+    let user_data = [
+        { name: 'kaung', gender: 'male',job: 'programmer', salary: 500000 },
+        { name: 'kyaw kyaw', gender: 'male',job: 'programmer', salary: 300000 },
+        { name: 'su su', gender: 'female',job: 'programmer', salary: 200000 },
+        { name: 'tun tun', gender: 'male',job: 'programmer', salary: 700000 },
+    ]
+
+    // console.log(user_data);
+
+    let answer = user_data.filter((item) => {
+        return item.salary < 300000;
+    })
+
+    let number = 1.4345454334354;
+
+    // console.log(number.toFixed(3));
+
+    let date = '13/5/2026'
+
+    let [day,month,year] = date.split("/")
+
+    // console.log(day,month,year);
+
+    let fruit = ['apple','banana','orange'];
+
+    // console.log( fruit.toString() );
+
+    let numberOne = "10" * 1; // string -> number
+
+    console.log( typeof numberOne );
+
+    
+
+
+</script>
+</html>

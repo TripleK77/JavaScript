@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #productTable {
+            border-collapse : collapse;
+            width: 70%;
+            margin: auto;
+        }
+        #productTable th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        #productTable tr:nth-child(even){
+            background-color: #f2f2f2;
+        }
+        #productTable tr:hover {
+            background-color: #ddd;
+        }
+        #productTable th{
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: black;
+            color: white;
+        }
+        #productTable td img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            
+        }
+        .searchContent{
+            display: flex;
+            justify-content: center;
+        }
+
+        .searchBox{
+            width: 300px;
+            padding: 15px 10px;
+            margin: 30px;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="searchContent">
+        <input type="text" class="searchBox" id="searchKey" placeholder="Enter search data..." onkeyup="searchProcess()">
+    </div>
+    <table id="productTable">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Photo</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+        </tr>
+    </table>
+
+</body>
+<script>
+
+    
+
+    
+    let dataFetching = async () => {
+        let temp = "";
+
+        let response = await fetch("https://fakestoreapi.com/products");
+        let products = await response.json();
+
+        products.forEach(item => {
+            temp += `
+                <tr>
+                    <td>${item.id}</td>
+                    <td>${item.title}</td>
+                    <td>${item.description}</td>
+                    <td><img src="${item.image}"></td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("productTable").innerHTML = `
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Photo</th>
+            </tr>
+            ${temp}
+        `;
+    };
+
+    dataFetching();
+
+    function searchProcess(){
+        let input = document.getElementById("searchKey")
+        let filter = input.value.toUpperCase() //search string
+        let table = document.getElementById('productTable')
+        let tr = table.getElementsByTagName("tr")
+        
+        for(let i=0; i < tr.length ; i++){ //each table role
+            td = tr[i].getElementsByTagName("td")[1]
+            if(td){
+                txtValue = td.innerHTML
+                // true = 0 | 1 ||| false = -1
+                if(txtValue.toUpperCase().indexOf(filter) > -1){
+                    console.log(tr[i]);
+                    tr[i].style.display = "";
+                }else{
+                // not found condition
+                    tr[i].style.display = "none";
+                }
+            }  
+         }   
+    }
+
+    // second way
+
+    // let temp = "";
+    
+    // try{
+    //     fetch("https://fakestoreapi.com/products")
+    //     .then ((res) => res.json())
+    //     .then (( products ) =>{
+    //         // console.log(products);
+
+    //         products.forEach(item => {
+    //             temp += `
+    //             <tr>
+    //                 <td>${item.id}</td>
+    //                 <td>${item.title}</td>
+    //                 <td>${item.description}</td>
+    //                 <td><img src="${item.image}"></td>
+    //             </tr>
+    //             `
+
+    //         });
+    //         document.getElementById("productTable").innerHTML = `
+    //         <tr>
+    //             <th>ID</th>
+    //             <th>Name</th>
+    //             <th>Description</th>
+    //             <th>Photo</th>
+    //         </tr> ${temp}
+    //         `
+    //     });
+    // }catch(e){
+    //     console.log("error =>"+e);
+    // }
+    // console.log("other process");
+
+    // let datafetching = async() => {
+    //     let response = await fetch("https://fakestoreapi.com/products")
+    //     console.log(response.json())
+
+        
+    // }
+
+    // datafetching();
+
+    
+
+    
+        
+</script>
+</html>

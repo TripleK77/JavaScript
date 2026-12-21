@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .title{
+            color : red;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title" id="dom_title">Dom</h1>
+    <input type="submit" value="Submit" >
+    <input type="button" value="Button" >
+    <input type="reset" value="Reset" >
+
+    <form action="" method="">
+        Email : <input type="text" id="userEmail" value="" >
+
+        <br><br>
+
+        Password : <input type="password" id="userPassword" name="" value="" >
+
+        <br><br>
+        <button type="button" onclick="loginProcess(this)"></button>
+        <button type="button" onclick="loginProcess(this)"></button>
+        <button type="button" onclick="loginProcess(this)"></button>
+        <button type="button" onclick="loginProcess(this)"></button>
+
+        <button id="loginBtn" type="button" onclick="loginProcess()">Login</button>
+
+        <!-- <button id="loginBtn" type="button">Login</button>
+        <button id="loginBtnOne" type="submit">Register</button>
+        <button id="" type="reset">Clear</button> -->
+
+    </form>
+
+    <button onclick="createNode()">Create Text</button>
+
+    <div id="newNode"></div>
+
+    <img src="" alt="" id="profile">
+
+    <button onclick="getTodayDate()">Get today date</button>
+
+    <h1 id="date_para"></h1>
+</body>
+<script>
+    // let element = document.getElementById('dom_title');
+
+    // let className = document.getElementsByClassName('title');
+
+    // let tagName = document.getElementsByTagName('h1');
+
+    // let querySelectorAll = document.querySelector("p.intro");
+
+    // let querySelector = document.querySelector("p.intro");
+
+    // console.log(element.innerHTML);
+
+    // element.innerHTML = "Code";
+
+    // let data = element.innerHTML;
+
+    // console.log(data);
+
+    // let userEmail = document.getElementById('userEmail');
+
+    // userEmail.value 
+
+    // sonsole.log(userEmail);
+
+    function getTodayDate(){
+        let date = new Date();
+
+        let day = date.getDate();
+
+        let month = date.getMonth()+1;
+
+        let year = date.getFullYear();
+
+        document.getElementById("date_para").innerHTML = ` Today date is ${day}.${month}.${year}` 
+
+    }
+
+    let email = document.getElementById('userEmail');
+    let password = document.getElementById('userPassword');
+    let login_btn = document.getElementById('loginBtn');
+
+    function loginProcess(){
+        console.log(btn.innerText);
+    }
+
+    function createNode(){
+
+        title.style.color = 'red'
+        title.style.fontSize = '50px'
+        // let node = document.createElement("h1")
+        // let textNode = document.createTextNode("hello world")
+
+        // // node.appendChild(textNode)
+        // node.appendChild(textNode)
+
+        // document.getElementById("newNode").appendChild(node) 
+
+        // document.getElementById("profile").src = 'https://media.wired.com/photos/63b8d0a771c6b526845f15a6/master/pass/CES-2023-PEUGEOT_INCEPTION_CONCEPT_2301CN202.jpg'
+
+        // console.log(node);
+    }
+
+    // login_btn.addEventListener('click', function(){
+    //     console.log(email.value);
+    //     console.log(password.value);
+    // })
+
+    // console.log(className);
+    // element.innerHTML = "Hello Dom";
+</script>
+</html>
