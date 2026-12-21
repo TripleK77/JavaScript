@@ -11,7 +11,7 @@ A structured repository documenting foundational web development and JavaScript 
 | **Academic Year** | I Semester 2026–2027 |
 | **Company Supervisor** | Ko Phyo Maung Maung |
 | **Project Name** | JavaScript Fundamentals (Portfolio Mini Project) |
-| **GitHub Repository** | <https://github.com/TripleK77/JavaScript_Basic> |
+| **GitHub Repository** | https://github.com/TripleK77/JavaScript/tree/main |
 
 ---
 
